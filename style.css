@@ -1,0 +1,109 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { font-family: Arial, sans-serif; font-size: 18px; line-height: 1.8; color: #222; width: 100%; }
+
+header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  padding: 16px 5%; background: #14532d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+header a { color: #fff; text-decoration: none; }
+.logo { font-weight: bold; font-size: 1.4rem; }
+nav a { margin-left: 30px; font-size: 1.05rem; padding-bottom: 4px; }
+nav a:hover, nav a.active { color: #f2b705; border-bottom: 3px solid #f2b705; }
+#menuBtn { display: none; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; }
+
+section { width: 100%; max-width: none; margin: 0; padding: 60px 5%; }
+main section:nth-child(even) { background: #eef5ef; }
+
+h1 { color: #f2b705; font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1.4; margin-bottom: 10px; text-shadow: 2px 2px 6px rgba(0, 0, 0, .7); }
+h2 { color: #14532d; font-size: 2.2rem; margin: 40px 0 18px; border-left: 8px solid #f2b705; padding-left: 14px; }
+h3 { color: #14532d; font-size: 1.4rem; margin: 26px 0 8px; }
+p { margin-bottom: 14px; }
+ul { padding-left: 24px; columns: 2; column-gap: 60px; }
+li { margin-bottom: 6px; }
+
+/* Logo and coat of arms inside the heading, sitting in the line like words */
+.h1-img {
+  height: 1.3em;
+  width: auto;
+  vertical-align: middle;
+  margin: 0 .2em;
+  background: #fff;
+  border-radius: 10px;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+
+/* Picture behind the main heading */
+.banner {
+  background-color: #14532d;
+  background-image: linear-gradient(rgba(10, 50, 25, .35), rgba(10, 50, 25, .35)),
+                    url("images/Screenshot_2026-12-23_03-14-57.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  text-align: center;
+  border-radius: 10px;
+  padding: 150px 5%;
+}
+.banner p { font-size: 1.5rem; text-shadow: 1px 1px 5px rgba(0, 0, 0, .8); }
+
+/* Plain green titles for the other sections */
+.page-banner { background: #14532d; border-radius: 10px; text-align: center; padding: 50px 5%; margin-bottom: 30px; }
+.page-banner h2 { color: #fff; margin: 0; border: 0; padding: 0; font-size: 2.6rem; }
+
+/* Pictures shown inside the page */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin: 20px 0 30px; }
+.gallery.one { grid-template-columns: 1fr; }
+figure { background: #fff; border-radius: 10px; overflow: hidden; border-bottom: 5px solid #f2b705; box-shadow: 0 4px 14px rgba(0, 0, 0, .15); }
+figure img { display: block; width: 100%; height: 340px; object-fit: cover; }
+.gallery.one figure img { height: 460px; }
+figcaption { padding: 12px 16px; font-weight: bold; color: #14532d; text-align: center; }
+
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-top: 15px; }
+.box {
+  background: #fff; border: 1px solid #d5e0d7; border-top: 6px solid #f2b705;
+  border-radius: 10px; padding: 5px 22px 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  transition: transform .2s;
+}
+.box:hover { transform: translateY(-5px); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; }
+th, td { border: 1px solid #ccc; padding: 12px 16px; text-align: left; }
+th { background: #14532d; color: #fff; }
+tr:nth-child(even) td { background: #f3f8f4; }
+
+/* Footer */
+footer { width: 100%; background: #0f3d21; color: #fff; }
+.footer-top {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px;
+  padding: 50px 5% 30px;
+}
+footer h4 { color: #f2b705; font-size: 1.25rem; margin-bottom: 12px; }
+footer p { margin-bottom: 0; }
+footer ul { columns: 1; list-style: none; padding: 0; }
+footer a { color: #fff; text-decoration: none; }
+footer a:hover { color: #f2b705; }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .25);
+  text-align: center; padding: 18px 5%; font-size: .95rem;
+  background: #0a2d18;
+}
+
+@media (max-width: 800px) {
+  body { font-size: 16px; }
+  #menuBtn { display: block; }
+  nav { display: none; width: 100%; }
+  nav.open { display: flex; flex-direction: column; }
+  nav a { margin: 8px 0; }
+  section { padding: 40px 5%; }
+  .banner { padding: 80px 5%; }
+  ul { columns: 1; }
+  .gallery { grid-template-columns: 1fr; }
+  figure img, .gallery.one figure img { height: 240px; }
+  .footer-top { text-align: center; }
+}
